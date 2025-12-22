@@ -1,36 +1,27 @@
-<img src="assets/teaser2.webp" width="100%" alt="Teaser Image">
 <br>
 <a href="https://arxiv.org/pdf/2503.16421"><img src="https://img.shields.io/static/v1?label=Paper&message=2503.16421&color=red&logo=arxiv"></a>
-<a href="https://quanhaol.github.io/magicmotion-site/"><img src="https://img.shields.io/static/v1?label=Project&message=Page&color=green&logo=github-pages"></a>
-<a href="https://huggingface.co/quanhaol/MagicMotion"><img src="https://img.shields.io/badge/🤗_HuggingFace-Model-ffbd45.svg" alt="HuggingFace"></a>
-<a href="https://huggingface.co/datasets/quanhaol/MagicData"><img src="https://img.shields.io/badge/🤗_HuggingFace-Dataset-ffbd45.svg" alt="HuggingFace"></a>
+<a href="https://quanhaol.github.io/flashmotion-site/"><img src="https://img.shields.io/static/v1?label=Project&message=Page&color=green&logo=github-pages"></a>
+<a href="https://huggingface.co/quanhaol/FlashMotion"><img src="https://img.shields.io/badge/🤗_HuggingFace-Model-ffbd45.svg" alt="HuggingFace"></a>
 
-> **MagicMotion: Controllable Video Generation with Dense-to-Sparse Trajectory Guidance**
+> **FlashMotion: Few-Step Controllable Video Generation with Trajectory Guidance**
 > <br>
-> [Quanhao Li\*](https://github.com/quanhaol), [Zhen Xing\*](https://chenhsing.github.io/), [Rui Wang](https://scholar.google.com/citations?user=116smmsAAAAJ&hl=en), [Hui Zhang](https://huizhang0812.github.io/), [Qi Dai](https://daiqi1989.github.io/), and [Zuxuan Wu](https://zxwu.azurewebsites.net/)
+> [Quanhao Li](https://github.com/quanhaol), [Zhen Xing](https://chenhsing.github.io/), [Rui Wang](https://scholar.google.com/citations?user=116smmsAAAAJ&hl=en), Haidong Cao, [Qi Dai](https://daiqi1989.github.io/), Daoguo Dong and [Zuxuan Wu](https://zxwu.azurewebsites.net/)
 > <br>
-\* equal contribution
 
 ## 💡 Abstract
 
-Recent advances in video generation have led to remarkable improvements in visual quality and temporal coherence. Upon this, trajectory-controllable video generation has emerged to enable precise object motion control through explicitly defined spatial paths.
-However, existing methods struggle with complex object movements and multi-object motion control, resulting in imprecise trajectory adherence, poor object consistency, and compromised visual quality.
-Furthermore, these methods only support trajectory control in a single format, limiting their applicability in diverse scenarios.
-Additionally, there is no publicly available dataset or benchmark specifically tailored for trajectory-controllable video generation, hindering robust training and systematic evaluation.
-To address these challenges, we introduce **MagicMotion**, a novel image-to-video generation framework that enables trajectory control through three levels of conditions from dense to sparse: masks, bounding boxes, and sparse boxes. Given an input image and trajectories, MagicMotion seamlessly animates objects along defined trajectories while maintaining object consistency and visual quality.
-Furthermore, we present **MagicData**, a large-scale trajectory-controlled video dataset, along with an automated pipeline for annotation and filtering.
-We also introduce **MagicBench**, a comprehensive benchmark that assesses both video quality and trajectory control accuracy across different numbers of objects.
-Extensive experiments demonstrate that MagicMotion outperforms previous methods across various metrics.
-
-
-<img src="assets/teaser.webp" width="100%" alt="Teaser Image">
+Recent advances in trajectory-controllable video generation have achieved remarkable progress. Previous methods mainly use adapter-based architectures for precise motion control along predefined trajectories.
+However, all these methods rely on a multi-step denoising process, leading to substantial time redundancy and computational overhead.
+While existing video distillation methods successfully distill multi-step generators into few-step, directly applying these approaches to trajectory-controllable video generation results in noticeable degradation in both video quality and trajectory accuracy.
+To bridge this gap, we introduce **FlashMotion**, a novel training framework designed for few-step trajectory-controllable video generation.
+We first train a trajectory adapter on a multi-step video generator for precise trajectory control.
+Then, we distill the generator into a few-step version to accelerate video generation.
+Finally, we finetune the adapter using a hybrid strategy that combines diffusion and adversarial objectives, aligning it with the few-step generator to produce high-quality, trajectory-accurate videos.
+For evaluation, we introduce **FlashBench**, a benchmark for long-sequence trajectory-controllable video generation that measures both video quality and trajectory accuracy across varying numbers of foreground objects. 
+Experiments on two adapter architectures show that FlashMotion surpasses existing video distillation methods and previous multi-step models in both visual quality and trajectory consistency.
 
 ## 📣 Updates
-- `2025/07/28` 🔥🔥MagicData has been released [`here`](https://huggingface.co/datasets/quanhaol/MagicData). Welcome to use our dataset!
-- `2025/06/26` 🔥🔥MagicMotion has been accepted by ICCV2025!🎉🎉🎉
-- `2025/03/28` 🔥🔥We released interactive demo with gradio for MagicMotion.
-- `2025/03/27` MagicMotion can now perform inference on a single 4090 GPU (with less than 24GB of GPU memory).
-- `2025/03/21` 🔥🔥We released MagicMotion, including inference code and model weights.
+- `2025/12/25` 🔥🔥We released FlashMotion, including its training code, inference code, model weights and also the evaluation benchmark.
 
 ## 📑 Table of Contents
 
@@ -42,39 +33,35 @@ Extensive experiments demonstrate that MagicMotion outperforms previous methods 
 - [📦 Model Weights](#-model-weights)
   - [Folder Structure](#folder-structure)
   - [Download Links](#download-links)
+- [⛽️ Dataset Prepare](#️-dataset-prepare)
 - [🔄 Inference](#-inference)
   - [Scripts](#scripts)
-- [🖥️ Gradio Demo](#️-gradio-demo)
+- [🏎️ Train](#️-train)
+  - [SlowAdapter Training](#slowadapter-training)
+  - [FastGenerator Training](#fastgenerator-training)
+  - [FastAdapter Training](#fastadapter-training)
 - [🤝 Acknowledgements](#-acknowledgements)
 - [📚 Contact](#-contact)
 
 ## ✅ TODO List
 
 - [x] Release our inference code and model weights
-- [x] Release gradio demo
-- [x] Release MagicData
-- [ ] Release MagicBench and evaluation code
-- [ ] Release our training code
+- [x] Release our training code 
+- [x] Release our evaluation benchmark
 
 ## 🐍 Installation
 
 ```bash
 # Clone this repository.
-git clone https://github.com/quanhaol/MagicMotion
-cd MagicMotion
+git clone https://github.com/quanhaol/FlashMotion
+cd FlashMotion
 
 # Install requirements
-conda env create -n magicmotion --file environment.yml
-conda activate magicmotion
-pip install git+https://github.com/huggingface/diffusers
-
-# Install Grounded_SAM2
-cd trajectory_construction/Grounded_SAM2
-pip install -e .
-pip install --no-build-isolation -e grounding_dino
-
-# Optional: For image editing
-pip install git+https://github.com/huggingface/image_gen_aux
+conda create -n flashmotion python=3.10 -y
+conda activate flashmotion
+pip install -r requirements.txt
+pip install flash-attn --no-build-isolation
+python setup.py develop
 ```
 
 ## 📦 Model Weights
@@ -82,68 +69,112 @@ pip install git+https://github.com/huggingface/image_gen_aux
 ### Folder Structure
 
 ```
-MagicMotion
+FlashMotion
 └── ckpts
-    ├── stage1
-    │   ├── mask.pt
-    ├── stage2
-    │   └── box.pt
-    │   └── box_perception_head.pt
-    ├── stage3
-    │   └── sparse_box.pt
-    │   └── sparse_box_perception_head.pt
+    ├── FastGenerator
+    │   ├── model.pt
+    ├── SlowAdapter
+    │   ├── ResNet
+    │       └── model.pt
+    │   ├── ControlNet
+    │       └── model.pt
+    ├── FastAdapter
+    │   ├── ResNet
+    │       └── model.pt
+    │   ├── ControlNet
+    │       └── model.pt
 ```
 
 ### Download Links
 
+Please use the following commands to download the model weights
+
 ```bash
 pip install "huggingface_hub[hf_transfer]"
-HF_HUB_ENABLE_HF_TRANSFER=1 huggingface-cli download quanhaol/MagicMotion --local-dir ckpts
+HF_HUB_ENABLE_HF_TRANSFER=1 huggingface-cli download quanhaol/FlashMotion --local-dir ckpts
+HF_HUB_ENABLE_HF_TRANSFER=1 huggingface-cli download Wan-AI/Wan2.2-TI2V-5B --local-dir wan_models/Wan2.2-TI2V-5B
+```
+
+## ⛽️ Dataset Prepare
+All three training stages of FlashMotion uses [MagicData](https://huggingface.co/datasets/quanhaol/MagicData), an open-sourced dataset built for trajectory-controllable video generation.
+Please follow [this README](https://huggingface.co/datasets/quanhaol/MagicData) to download and extract the data in a proper path on your machine.
+
+The dataset structure can be organized as follows:
+```
+MagicData
+├── videos
+│   ├── videoid_1.mp4
+│   ├── videoid_2.mp4
+│   ├── ...
+├── masks
+│   ├── videoid_1
+│   │   ├── annotated_frame_00000.png
+│   │   ├── annotated_frame_00001.png
+│   │   ├── ...
+│   ├── videoid_2
+│   │   ├── ...
+├── boxs
+│   ├── videoid_1
+│   │   ├── annotated_frame_00000.png
+│   │   ├── annotated_frame_00001.png
+│   │   ├── ...
+│   ├── videoid_2
+│   │   ├── ...
+├── MagicData.csv   # detailed information of each video
 ```
 
 ## 🔄 Inference
-Inference requires **only 23GB of GPU memory** (tested on a single 24GB NVIDIA GeForce RTX 4090 GPU).  
-If you have sufficient GPU memory, you can modify `magicmotion/inference.py` to improve runtime performance:
+The Inference process requires around 42 GiB GPU memory to use the ResNet FastAdapter and 50GiB GPU memory to use the ControlNet FastAdapter, all tested on a single NVIDIA A100 GPU.
 
-```python
-# Optimized setting (for GPUs with sufficient memory)
-pipe.to("cuda")
-# pipe.enable_sequential_cpu_offload()
-```
-> **Note**: Using the optimized setting can reduce runtime by up to 2x.
+⚡️⚡️⚡️ It takes only 11 seconds for denoising a video using the ResNet Adapter, and around 24 seconds to denoise a video using the ControlNet Adapter.
 
 ### Scripts
+
+We here provide demo scripts to run both types of trajectory adapter.
 ```bash
-# Demo inference script of each stage (Input Image & Trajectory already provided)
-bash magicmotion/scripts/inference/inference_mask.sh
-bash magicmotion/scripts/inference/inference_box.sh
-bash magicmotion/scripts/inference/inference_sparse_box.sh
-
-# You an also construct trajectory for each stage by yourself -- See MagicMotion/trajectory_construction for more details
-python trajectory_construction/plan_mask.py
-python trajectory_construction/plan_box.py
-python trajectory_construction/plan_sparse_box.py
-
-# Optional: Use FLUX to generate input image by text-to-image generation or image editing -- See MagicMotion/first_frame_generation for more details
-python first_frame_generation/t2i_flux.py
-python first_frame_generation/edit_image_flux.py
+# Demo inference script of each adapter type
+bash running_scripts/inference/i2v_control_fewstep_controlnet.sh
+bash running_scripts/inference/i2v_control_fewstep_resnet.sh
 ```
-## 🖥️ Gradio Demo
+We also provide sample input image and trajectory maps in `./assets`.
 
-Usage:
+Feel free to replace the `--prompt`, `--image`, `--trajectory` with your customized input prompt, input image and input trajectory maps.
 
+## 🏎️ Train
+
+We here provide scripts for all three training stages of FlashMotion, including training the SlowAdapter, FastGenerator, and the FastAdapter.
+
+### SlowAdapter Training
+In this stage, we first train the SlowAdapter using the mask annotations in MagicData, and then finetune it using bounding box as the trajectory maps conditions.
 ```bash
-bash magicmotion/scripts/app/app.sh
+# Demo training script of SlowAdapter
+bash running_scripts/train/stage1_mask.sh
+bash running_scripts/train/stage1_box.sh
 ```
-<img src="assets/images/gradio/1.png" alt="Gradio Demo 1" style="width: 60%; border: 1px solid #ddd; border-radius: 4px; padding: 5px;"> <img src="assets/images/gradio/2.png" alt="Gradio Demo 2" style="width: 60%; border: 1px solid #ddd; border-radius: 4px; padding: 5px;">
+
+### FastGenerator Training
+In this stage, we distill the Wan2.2-TI2V-5B model into a 4-steps image-to-video generation model, named as the FastGenerator.
+```bash
+# Demo training script of FastGenerator
+bash running_scripts/train/stage2.sh
+```
+
+### FastAdapter Training
+In this stage, we trains the FastAdapter to fit with the FastGenerator and enable few-step trajectory controllable video generation.
+```bash
+# Demo training script of FastGenerator
+bash running_scripts/train/stage3.sh
+```
 
 ## 🤝 Acknowledgements
 
 We would like to express our gratitude to the following open-source projects that have been instrumental in the development of our project:
 
-- [CogVideo](https://github.com/THUDM/CogVideo): An open source video generation framework by THUKEG.
-- [Open-Sora](https://github.com/hpcaitech/Open-Sora): An open source video generation framework by HPC-AI Tech.
-- [finetrainers](https://github.com/a-r-r-o-w/finetrainers): A Memory-optimized training library for diffusion models.
+- [Wan](https://github.com/Wan-Video/Wan2.2): An open sourced base video generation model.
+- [Self-Forcing](https://github.com/guandeh17/Self-Forcing) and [Causvid](https://github.com/tianweiy/CausVid): Two frameworks that pioneer the field of distilling video generation methods.
+- [MagicMotion](https://github.com/quanhaol/MagicMotion): An open source trajectory-controllable video generation framework.
+- [Wan2.2-TI2V-5B-Turbo](https://github.com/quanhaol/Wan2.2-TI2V-5B-Turbo): An open source step distillation image-to-video generation framework that distill Wan2.2-5B-TI2V model into 4 steps.
+
 
 Special thanks to the contributors of these libraries for their hard work and dedication!
 

@@ -71,8 +71,6 @@ r2_weight: 0.0
 r1_sigma: 0.01
 r2_sigma: 0.01
 num_class: 1
-# pretrained_controlnet_path: PRETRAINED_SLOW_CONTROLNET_PATH
-# pretrained_fast_model: PRETRAINED_FAST_GENERATOR_PATH
-pretrained_controlnet_path: /datadrive4/self-forcing-logs/Wan22_Slow_Control/ControlNet/Box/checkpoint_model_006000/controlnet.pt
-pretrained_fast_model: /datadrive4/self-forcing-logs/self_forcing_wan22_dmd/Wan2.2-TI2V-5B-Turbo/model.pt
+pretrained_controlnet_path: PRETRAINED_SLOW_CONTROLNET_PATH
+pretrained_fast_model: PRETRAINED_FAST_GENERATOR_PATH
 total_steps: 1000
