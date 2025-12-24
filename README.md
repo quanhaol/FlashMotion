@@ -6,8 +6,9 @@
 
 > **FlashMotion: Few-Step Controllable Video Generation with Trajectory Guidance**
 > <br>
-> [Quanhao Li](https://github.com/quanhaol), [Zhen Xing](https://chenhsing.github.io/), [Rui Wang](https://scholar.google.com/citations?user=116smmsAAAAJ&hl=en), Haidong Cao, [Qi Dai](https://daiqi1989.github.io/), Daoguo Dong and [Zuxuan Wu](https://zxwu.azurewebsites.net/)
-> <br>
+> [Quanhao Li](https://github.com/quanhaol)<sup>1</sup>, [Zhen Xing](https://chenhsing.github.io/)<sup>2</sup>, [Rui Wang](https://scholar.google.com/citations?user=116smmsAAAAJ&hl=en)<sup>1</sup>, Haidong Cao<sup>1</sup>, [Qi Dai](https://daiqi1989.github.io/)<sup>3</sup>, Daoguo Dong<sup>1</sup> and [Zuxuan Wu](https://zxwu.azurewebsites.net/)<sup>1</sup>
+> 
+> <sup>1</sup> Fudan University; <sup>2</sup> Wan Team, Tongyi Lab, Alibaba; <sup>3</sup> Microsoft Asia
 
 ## 💡 Abstract
 
@@ -142,6 +143,7 @@ bash running_scripts/inference/i2v_control_fewstep_resnet.sh
 We also provide sample input image and trajectory maps in `./assets`.
 
 Feel free to replace the `--prompt`, `--image`, `--trajectory` with your customized input prompt, input image and input trajectory maps.
+> **Note**: If you want to build your own trajectory maps, please refer to the box trajectory construction pipeline introduced in [MagicMotion](https://github.com/quanhaol/MagicMotion/tree/main/trajectory_construction#box-trajectory).
 
 ## 🏎️ Train
 
