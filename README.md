@@ -23,7 +23,7 @@ Finally, we finetune the adapter using a hybrid strategy that combines diffusion
 For evaluation, we introduce **FlashBench**, a benchmark for long-sequence trajectory-controllable video generation that measures both video quality and trajectory accuracy across varying numbers of foreground objects. 
 Experiments on two adapter architectures show that FlashMotion surpasses existing video distillation methods and previous multi-step models in both visual quality and trajectory consistency.
 
-https://github.com/user-attachments/assets/2e6b6596-b8e2-44f6-97fb-0854f3872fa0
+<img src="assets/teaser.webp" width="100%" alt="Teaser Image">
 
 ## 📣 Updates
 - `2025/12/25` 🔥🔥We released FlashMotion, including its training code, inference code, model weights and also the evaluation benchmark.
