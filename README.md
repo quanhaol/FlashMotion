@@ -7,9 +7,9 @@
 
 > **FlashMotion: Few-Step Controllable Video Generation with Trajectory Guidance**
 > <br>
-> [Quanhao Li](https://github.com/quanhaol)<sup>1</sup>, [Zhen Xing](https://chenhsing.github.io/)<sup>2</sup>, [Rui Wang](https://scholar.google.com/citations?user=116smmsAAAAJ&hl=en)<sup>1</sup>, Haidong Cao<sup>1</sup>, [Qi Dai](https://daiqi1989.github.io/)<sup>3</sup>, Daoguo Dong<sup>1</sup> and [Zuxuan Wu](https://zxwu.azurewebsites.net/)<sup>1</sup>
+> [Quanhao Li](https://github.com/quanhaol)<sup>1</sup>, [Zhen Xing](https://chenhsing.github.io/)<sup>1</sup>, [Rui Wang](https://scholar.google.com/citations?user=116smmsAAAAJ&hl=en)<sup>1</sup>, Haidong Cao<sup>1</sup>, [Qi Dai](https://daiqi1989.github.io/)<sup>2</sup>, Daoguo Dong<sup>1</sup> and [Zuxuan Wu](https://zxwu.azurewebsites.net/)<sup>1</sup>
 > 
-> <sup>1</sup> Fudan University; <sup>2</sup> Wan Team, Tongyi Lab, Alibaba; <sup>3</sup> Microsoft Asia
+> <sup>1</sup> Fudan University; <sup>2</sup> Microsoft Research Asia
 
 ## 💡 Abstract
 
