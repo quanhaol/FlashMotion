@@ -25,7 +25,8 @@ Experiments on two adapter architectures show that FlashMotion surpasses existin
 <img src="assets/teaser.webp" width="100%" alt="Teaser Image">
 
 ## 📣 Updates
-- `2025/12/25` 🔥🔥We released FlashMotion, including its training code, inference code, model weights and also the evaluation benchmark.
+- `2026/03/13` 🔥🔥We released FlashMotion, including its training code, inference code, model weights and also the evaluation benchmark.
+- `2026/02` 🔥🔥🔥 FlashMotion has been accetped by CVPR2026!
 
 ## 📑 Table of Contents
 
