@@ -193,10 +193,13 @@ Email: liqh24@m.fudan.edu.cn
 If you find our work useful, <b>please consider giving a star to this github repository and citing it</b>:
 
 ```bibtex
-@inproceedings{li2026flashmotion,
-  title={FlashMotion: Few-Step Controllable Video Generation with Trajectory Guidance},
-  author={Quanhao Li and Zhen Xing and Rui Wang and Haidong Cao and Qi Dai and Daoguo Dong and Zuxuan Wu},
-  booktitle={CVPR},
-  year={2026}
+@misc{li2026flashmotionfewstepcontrollablevideo,
+      title={FlashMotion: Few-Step Controllable Video Generation with Trajectory Guidance}, 
+      author={Quanhao Li and Zhen Xing and Rui Wang and Haidong Cao and Qi Dai and Daoguo Dong and Zuxuan Wu},
+      year={2026},
+      eprint={2603.12146},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2603.12146}, 
 }
 ```
